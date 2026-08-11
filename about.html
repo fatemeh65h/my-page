@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>درباره من</title>
+
+    <style>
+        body {
+            background-color: #ffd6e5;
+            text-align: center;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .box {
+            background-color: white;
+            width: 80%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(212, 106, 146, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        button {
+            background-color: #ff8fba;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 20px;
+            font-size: 16px;
+            margin: 8px;
+            cursor: pointer;
+        }
+
+        #message {
+            color: #d94f83;
+            font-weight: bold;
+            min-height: 25px;
+        }
+
+        #dontButton {
+            position: relative;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -30px;
+            z-index: 1;
+            pointer-events: none;
+            animation: heartMove 5s linear forwards;
+        }
+
+        @keyframes heartMove {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>یه گوشه کوچیک برای تو🍇</h1>
+
+        <p>چطوری رفیق؟ 💗</p>
+
+        <button id="messageButton">
+            پیام منو ببین 💌
+        </button>
+
+        <p id="message"></p>
+
+        <button id="dontButton">
+            🫣 روش نزن
+        </button>
+
+        <p>
+            "هنوز اول راهم، ولی بااعتماد به نفس اومدم😌🩷"
+        </p>
+
+        <a href="index.html">برگشت</a>
+
+    </div>
+
+
+    <script>
+
+        // 💌 دکمه پیام منو ببین
+        document.getElementById("messageButton").onclick = function() {
+
+            document.getElementById("message").innerHTML =
+                "خوشحالم که رفیقمی 🌷💗";
+
+        };
+
+
+        // 🫣 دکمه روش نزن
+        const dontButton =
+            document.getElementById("dontButton");
+
+
+        // کامپیوتر
+        dontButton.onmouseenter = function() {
+
+            moveButton();
+
+        };
+
+
+        // گوشی
+        dontButton.ontouchstart = function(event) {
+
+            event.preventDefault();
+
+            moveButton();
+
+        };
+
+
+        function moveButton() {
+
+            const x =
+                Math.random() * 200 - 100;
+
+            const y =
+                Math.random() * 120 - 60;
+
+            dontButton.style.transform =
+                "translate(" + x + "px, " + y + "px)";
+
+        }
+
+
+        // اگر بالاخره کلیک شد 😂
+        dontButton.onclick = function() {
+
+            document.getElementById("message").innerHTML =
+                "بالاخره گرفتمت 😭😂💗";
+
+        };
+
+
+        // 💗 ساخت قلب
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = "💗";
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+
+                heart.remove();
+
+            }, 5000);
+
+        }
+
+
+        // 💗 قلب‌ها هنگام باز شدن صفحه
+        for (let i = 0; i < 20; i++) {
+
+            setTimeout(
+                createHeart,
+                i * 200
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
